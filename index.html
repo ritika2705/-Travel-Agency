@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Voyage Vista | Your Dream Travel Experience</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Custom CSS */
+        :root {
+            --primary: #4F46E5;
+            --secondary: #10B981;
+            --dark: #1F2937;
+            --light: #F3F4F6;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow-x: hidden;
+        }
+
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('images/hero.jpg') no-repeat center center/cover;
+            height: 80vh;
+        }
+
+        .destination-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+
+        .testimonial-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        .nav-link:hover::after {
+            content: '';
+            display: block;
+            width: 100%;
+            height: 2px;
+            background: white;
+            margin-top: 2px;
+        }
+
+        .package-card:hover .package-overlay {
+            opacity: 1;
+        }
+
+        .newsletter-bg {
+            background: linear-gradient(rgba(79, 70, 229, 0.9), rgba(79, 70, 229, 0.9)), url('https://placehold.co/1920x600?text=Newsletter') no-repeat center center/cover;
+        }
+
+        #mobile-menu {
+            transition: all 0.3s ease;
+        }
+    </style>
+</head>
+
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="bg-indigo-600 text-white sticky top-0 z-50 shadow-lg">
+        <div class="container mx-auto px-6 py-3">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center space-x-4">
+                    <a href="#" class="text-2xl font-bold flex items-center space-x-2">
+                        <i class="fas fa-plane-departure"></i>
+                        <span>Voyage Vista</span>
+                    </a>
+                </div>
+
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#" class="nav-link">Home</a>
+                    <a href="#" class="nav-link">Destinations</a>
+                    <a href="#" class="nav-link">Packages</a>
+                    <a href="#" class="nav-link">About Us</a>
+                    <a href="#" class="nav-link">Contact</a>
+                    <a href="#"
+                        class="bg-white text-indigo-600 px-4 py-2 rounded-full font-medium hover:bg-indigo-50 transition">Book
+                        Now</a>
+                </div>
+
+                <button id="mobile-menu-button" class="md:hidden text-white focus:outline-none">
+                    <i class="fas fa-bars text-2xl"></i>
+                </button>
+            </div>
+
+            <!-- Mobile Menu -->
+            <div id="mobile-menu" class="hidden md:hidden mt-4 pb-4">
+                <a href="#" class="block py-2">Home</a>
+                <a href="#" class="block py-2">Destinations</a>
+                <a href="#" class="block py-2">Packages</a>
+                <a href="#" class="block py-2">About Us</a>
+                <a href="#" class="block py-2">Contact</a>
+                <a href="#"
+                    class="block bg-white text-indigo-600 px-4 py-2 rounded-full font-medium mt-2 text-center">Book
+                    Now</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero flex items-center justify-center text-center text-white">
+        <div class="container mx-auto px-6">
+            <h1 class="text-4xl md:text-6xl font-bold mb-6">Discover Your Dream Destination</h1>
+            <p class="text-xl md:text-2xl mb-8 max-w-2xl mx-auto">Experience the world's most breathtaking locations
+                with our expertly crafted travel packages.</p>
+
+            <div class="bg-white rounded-full p-1 max-w-2xl mx-auto flex">
+                <input type="text" placeholder="Where do you want to go?"
+                    class="flex-grow px-6 py-3 focus:outline-none rounded-l-full text-gray-800">
+                <button
+                    class="bg-indigo-600 text-white px-6 py-3 rounded-r-full font-medium hover:bg-indigo-700 transition">Search</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Popular Destinations -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-6">
+            <h2 class="text-3xl font-bold text-center mb-4">Popular Destinations</h2>
+            <p class="text-gray-600 text-center max-w-2xl mx-auto mb-12">Explore our most sought-after travel spots
+                around the globe.</p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Destination Card 1 -->
+                <div class="destination-card bg-white rounded-lg overflow-hidden shadow-lg transition duration-300">
+                    <div class="relative">
+                        <img src="images/image2.png" alt="Santorini, Greece" class="w-full h-48 object-cover">
+                        <div class="absolute top-0 right-0 bg-indigo-600 text-white px-3 py-1 m-2 rounded-lg text-sm">
+                            30% OFF</div>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-bold text-xl mb-2">Santorini, Greece</h3>
+                        <p class="text-gray-600 mb-4">Experience the stunning sunset views from this iconic volcanic
+                            island.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="font-bold text-indigo-600">$1,299</span>
+                            <button
+                                class="bg-indigo-600 text-white px-3 py-1 rounded-full text-sm hover:bg-indigo-700 transition">Explore</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Destination Card 2 -->
+                <div class="destination-card bg-white rounded-lg overflow-hidden shadow-lg transition duration-300">
+                    <div class="relative">
+                        <img src="images/image3.png" alt="Bali, Indonesia" class="w-full h-48 object-cover">
+                        <div class="absolute top-0 right-0 bg-green-500 text-white px-3 py-1 m-2 rounded-lg text-sm">
+                            Bestseller</div>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-bold text-xl mb-2">Bali, Indonesia</h3>
+                        <p class="text-gray-600 mb-4">Find peace in Bali's spiritual temples and breathtaking
+                            landscapes.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="font-bold text-indigo-600">$999</span>
+                            <button
+                                class="bg-indigo-600 text-white px-3 py-1 rounded-full text-sm hover:bg-indigo-700 transition">Explore</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Destination Card 3 -->
+                <div class="destination-card bg-white rounded-lg overflow-hidden shadow-lg transition duration-300">
+                    <div class="relative">
+                        <img src="images/image4.png" alt="Paris, France " class="w-full h-48 object-cover">
+                        <div class="absolute top-0 right-0 bg-purple-600 text-white px-3 py-1 m-2 rounded-lg text-sm">
+                            New</div>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-bold text-xl mb-2">Paris, France</h3>
+                        <p class="text-gray-600 mb-4">The city of love awaits with its romantic ambiance and rich
+                            culture.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="font-bold text-indigo-600">$1,599</span>
+                            <button
+                                class="bg-indigo-600 text-white px-3 py-1 rounded-full text-sm hover:bg-indigo-700 transition">Explore</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Destination Card 4 -->
+                <div class="destination-card bg-white rounded-lg overflow-hidden shadow-lg transition duration-300">
+                    <div class="relative">
+                        <img src="images/image5.png" alt="Kyoto, Japan" class="w-full h-48 object-cover">
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-bold text-xl mb-2">Kyoto, Japan</h3>
+                        <p class="text-gray-600 mb-4">Immerse yourself in Japan's ancient capital during cherry blossom
+                            season.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="font-bold text-indigo-600">$1,899</span>
+                            <button
+                                class="bg-indigo-600 text-white px-3 py-1 rounded-full text-sm hover:bg-indigo-700 transition">Explore</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Packages -->
+    <section class="py-16 bg-gray-50">
+        <div class="container mx-auto px-6">
+            <h2 class="text-3xl font-bold text-center mb-4">Featured Packages</h2>
+            <p class="text-gray-600 text-center max-w-2xl mx-auto mb-12">Special offers curated just for you to make
+                your travel dreams come true.</p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Package 1 -->
+                <div class="package-card bg-white rounded-lg overflow-hidden shadow-lg relative">
+                    <img src="images/image6.png" alt="Italian" class="w-full h-64 object-cover">
+                    <div
+                        class="package-overlay absolute inset-0 bg-indigo-600 bg-opacity-80 flex flex-col justify-center items-center opacity-0 transition duration-300">
+                        <h3 class="text-white text-2xl font-bold mb-2">Dolce Vita</h3>
+                        <p class="text-white text-center px-4 mb-4">14-day luxury tour of Italy's most beautiful
+                            destinations.</p>
+                        <button
+                            class="bg-white text-indigo-600 px-4 py-2 rounded-full font-medium hover:bg-indigo-50 transition">View
+                            Details</button>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-center mb-4">
+                            <h3 class="font-bold text-xl">Italian Escape</h3>
+                            <div class="flex items-center">
+                                <i class="fas fa-star text-yellow-400 mr-1"></i>
+                                <span>4.9</span>
+                            </div>
+                        </div>
+                        <div class="flex items-center mb-4">
+                            <i class="fas fa-calendar-alt text-indigo-600 mr-2"></i>
+                            <span>14 days</span>
+                        </div>
+                        <div class="flex items-center mb-4">
+                            <i class="fas fa-map-marker-alt text-indigo-600 mr-2"></i>
+                            <span>Rome, Florence, Venice, Amalfi Coast</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-xl font-bold text-indigo-600">$2,399</span>
+                            <span class="text-sm text-gray-500 line-through">$3,199</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Package 2 -->
+                <div class="package-card bg-white rounded-lg overflow-hidden shadow-lg relative">
+                    <img src="images/image7.png" alt="Maldives island" class="w-full h-64 object-cover">
+                    <div
+                        class="package-overlay absolute inset-0 bg-indigo-600 bg-opacity-80 flex flex-col justify-center items-center opacity-0 transition duration-300">
+                        <h3 class="text-white text-2xl font-bold mb-2">Paradise Found</h3>
+                        <p class="text-white text-center px-4 mb-4">7-day luxury stay in a private overwater villa with
+                            all-inclusive amenities.</p>
+                        <button
+                            class="bg-white text-indigo-600 px-4 py-2 rounded-full font-medium hover:bg-indigo-50 transition">View
+                            Details</button>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-center mb-4">
+                            <h3 class="font-bold text-xl">Maldives Retreat</h3>
+                            <div class="flex items-center">
+                                <i class="fas fa-star text-yellow-400 mr-1"></i>
+                                <span>4.8</span>
+                            </div>
+                        </div>
+                        <div class="flex items-center mb-4">
+                            <i class="fas fa-calendar-alt text-indigo-600 mr-2"></i>
+                            <span>7 days</span>
+                        </div>
+                        <div class="flex items-center mb-4">
+                            <i class="fas fa-map-marker-alt text-indigo-600 mr-2"></i>
+                            <span>Private Island Resort, Maldives</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-xl font-bold text-indigo-600">$3,299</span>
+                            <span class="text-sm text-gray-500 line-through">$4,299</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Package 3 -->
+                <div class="package-card bg-white rounded-lg overflow-hidden shadow-lg relative">
+                    <img src="images/image8.png" alt="African safari" class="w-full h-64 object-cover">
+                    <div
+                        class="package-overlay absolute inset-0 bg-indigo-600 bg-opacity-80 flex flex-col justify-center items-center opacity-0 transition duration-300">
+                        <h3 class="text-white text-2xl font-bold mb-2">Wild Adventure</h3>
+                        <p class="text-white text-center px-4 mb-4">10-day safari experience in Kenya's most famous
+                            national parks.</p>
+                        <button
+                            class="bg-white text-indigo-600 px-4 py-2 rounded-full font-medium hover:bg-indigo-50 transition">View
+                            Details</button>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-center mb-4">
+                            <h3 class="font-bold text-xl">Kenyan Safari</h3>
+                            <div class="flex items-center">
+                                <i class="fas fa-star text-yellow-400 mr-1"></i>
+                                <span>4.7</span>
+                            </div>
+                        </div>
+                        <div class="flex items-center mb-4">
+                            <i class="fas fa-calendar-alt text-indigo-600 mr-2"></i>
+                            <span>10 days</span>
+                        </div>
+                        <div class="flex items-center mb-4">
+                            <i class="fas fa-map-marker-alt text-indigo-600 mr-2"></i>
+                            <span>Masai Mara, Amboseli, Tsavo</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-xl font-bold text-indigo-600">$2,799</span>
+                            <span class="text-sm text-gray-500 line-through">$3,499</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center mt-12">
+                <button
+                    class="bg-indigo-600 text-white px-6 py-3 rounded-full font-medium hover:bg-indigo-700 transition">View
+                    All Packages</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-6">
+            <h2 class="text-3xl font-bold text-center mb-4">Why Choose Voyage Vista</h2>
+            <p class="text-gray-600 text-center max-w-2xl mx-auto mb-12">We go above and beyond to ensure your travel
+                experience is nothing short of extraordinary.</p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="text-center p-6">
+                    <div class="bg-indigo-100 rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-globe text-indigo-600 text-2xl"></i>
+                    </div>
+                    <h3 class="font-bold text-xl mb-2">100+ Destinations</h3>
+                    <p class="text-gray-600">Carefully curated destinations across all continents for every type of
+                        traveler.</p>
+                </div>
+
+                <div class="text-center p-6">
+                    <div class="bg-indigo-100 rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-award text-indigo-600 text-2xl"></i>
+                    </div>
+                    <h3 class="font-bold text-xl mb-2">Award-Winning</h3>
+                    <p class="text-gray-600">Recognized by travel authorities for our exceptional service and unique
+                        experiences.</p>
+                </div>
+
+                <div class="text-center p-6">
+                    <div class="bg-indigo-100 rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-headset text-indigo-600 text-2xl"></i>
+                    </div>
+                    <h3 class="font-bold text-xl mb-2">24/7 Support</h3>
+                    <p class="text-gray-600">Our travel experts are available round-the-clock to assist you with
+                        anything.</p>
+                </div>
+
+                <div class="text-center p-6">
+                    <div class="bg-indigo-100 rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-hand-holding-heart text-indigo-600 text-2xl"></i>
+                    </div>
+                    <h3 class="font-bold text-xl mb-2">Sustainable Travel</h3>
+                    <p class="text-gray-600">We're committed to eco-friendly travel that benefits local communities.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="py-16 bg-indigo-50">
+        <div class="container mx-auto px-6">
+            <h2 class="text-3xl font-bold text-center mb-4">What Our Travelers Say</h2>
+            <p class="text-gray-600 text-center max-w-2xl mx-auto mb-12">Hear from travelers who've experienced
+                unforgettable journeys with us.</p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="testimonial-card bg-white rounded-lg p-6 shadow-lg">
+                    <div class="flex items-center mb-4">
+                        <img src="images/Traveler1.png" alt="Sarah Johnson" class="w-12 h-12 rounded-full mr-4">
+                        <div>
+                            <h4 class="font-bold">Sarah Johnson</h4>
+                            <div class="flex text-yellow-400">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-gray-600">"Our trip to Greece was absolutely magical! Voyage Vista handled every
+                        detail perfectly. The hotels were stunning, the tours were insightful, and everything ran
+                        smoothly."</p>
+                </div>
+
+                <div class="testimonial-card bg-white rounded-lg p-6 shadow-lg">
+                    <div class="flex items-center mb-4">
+                        <img src="images/traveler2.png" alt="Michael Rodriguez" class="w-12 h-12 rounded-full mr-4">
+                        <div>
+                            <h4 class="font-bold">Michael Rodriguez</h4>
+                            <div class="flex text-yellow-400">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-gray-600">"I've traveled with many agencies, but Voyage Vista stands out. Their
+                        attention to detail and local expertise made our Peruvian adventure truly authentic and
+                        unforgettable."</p>
+                </div>
+
+                <div class="testimonial-card bg-white rounded-lg p-6 shadow-lg">
+                    <div class="flex items-center mb-4">
+                        <img src="images/treveler3.png" alt="Emily Chen and David Park"
+                            class="w-12 h-12 rounded-full mr-4">
+                        <div>
+                            <h4 class="font-bold">Emily & David</h4>
+                            <div class="flex text-yellow-400">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-gray-600">"Our honeymoon in Japan was perfect thanks to Voyage Vista. They arranged
+                        experiences we would never have found on our own—from a private tea ceremony to hidden
+                        izakayas."</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    ```
+    <!-- FAQ Section -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-6">
+            <h2 class="text-3xl font-bold text-center mb-4">Frequently Asked Questions</h2>
+            <p class="text-gray-600 text-center max-w-2xl mx-auto mb-12">Find answers to common questions about our
+                travel services.</p>
+
+            <div class="max-w-3xl mx-auto">
+                <div class="bg-gray-50 rounded-lg p-6 mb-4">
+                    <button class="faq-question flex justify-between items-center w-full text-left font-medium text-lg">
+                        <span>What's included in your travel packages?</span>
+                        <i class="fas fa-plus text-indigo-600"></i>
+                    </button>
+                    <div class="faq-answer mt-4 text-gray-600 hidden">
+                        Our packages typically include flights, accommodations, airport transfers, and guided tours.
+                        Some premium packages may also include meals, travel insurance, and exclusive experiences.
+                        Specific inclusions are listed with each package.
+                    </div>
+                </div>
+
+                <div class="bg-gray-50 rounded-lg p-6 mb-4">
+                    <button class="faq-question flex justify-between items-center w-full text-left font-medium text-lg">
+                        <span>How do I customize my travel itinerary?</span>
+                        <i class="fas fa-plus text-indigo-600"></i>
+                    </button>
+                    <div class="faq-answer mt-4 text-gray-600 hidden">
+                        You can work directly with our travel consultants to customize any package. We can modify
+                        accommodations, add experiences, extend stays, or combine multiple destinations to create your
+                        perfect trip.
+                    </div>
+                </div>
+
+                <div class="bg-gray-50 rounded-lg p-6 mb-4">
+                    <button class="faq-question flex justify-between items-center w-full text-left font-medium text-lg">
+                        <span>What's your cancellation policy?</span>
+                        <i class="fas fa-plus text-indigo-600"></i>
+                    </button>
+                    <div class="faq-answer mt-4 text-gray-600 hidden">
+                        Cancellation policies vary by package and provider. Generally, cancellations made 60+ days
+                        before departure receive a full refund minus any non-refundable fees. Closer to departure,
+                        partial refunds may apply. We recommend purchasing travel insurance.
+                    </div>
+                </div>
+
+                <div class="bg-gray-50 rounded-lg p-6 mb-4">
+                    <button class="faq-question flex justify-between items-center w-full text-left font-medium text-lg">
+                        <span>Do you offer group travel discounts?</span>
+                        <i class="fas fa-plus text-indigo-600"></i>
+                    </button>
+                    <div class="faq-answer mt-4 text-gray-600 hidden">
+                        Yes! We offer special rates for groups of 6+. Discounts increase with group size and can include
+                        complimentary amenities like room upgrades or private tours. Contact our group travel
+                        specialists for customized quotes.
+                    </div>
+                </div>
+
+                <div class="bg-gray-50 rounded-lg p-6">
+                    <button class="faq-question flex justify-between items-center w-full text-left font-medium text-lg">
+                        <span>What COVID-19 safety measures do you follow?</span>
+                        <i class="fas fa-plus text-indigo-600"></i>
+                    </button>
+                    <div class="faq-answer mt-4 text-gray-600 hidden">
+                        We partner with vendors following WHO safety guidelines, including enhanced cleaning protocols,
+                        flexible booking policies, and suppliers requiring staff vaccinations in many destinations.
+                        Requirements vary by location and we'll keep you updated on any changes affecting your trip.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Newsletter -->
+    <section class="newsletter-bg py-16 text-white text-center">
+        <div class="container mx-auto px-6">
+            <h2 class="text-3xl font-bold mb-4">Ready for Your Next Adventure?</h2>
+            <p class="text-xl mb-8 max-w-2xl mx-auto">Subscribe to our newsletter for exclusive deals, travel tips, and
+                destination inspiration.</p>
+
+            <div class="max-w-lg mx-auto flex flex-col sm:flex-row gap-4">
+                <input type="email" placeholder="Your email address"
+                    class="flex-grow px-6 py-3 rounded-full focus:outline-none text-gray-900">
+                <button
+                    class="bg-green-500 text-white px-6 py-3 rounded-full font-medium hover:bg-green-600 transition">Subscribe</button>
+            </div>
+
+            <p class="text-sm mt-4 opacity-80">We respect your privacy. Unsubscribe at any time.</p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-xl font-bold mb-4 flex items-center">
+                        <i class="fas fa-plane-departure mr-2"></i>
+                        Voyage Vista
+                    </h3>
+                    <p class="text-gray-400 mb-4">Making travel dreams come true since 2010.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-white transition"><i
+                                class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white transition"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white transition"><i
+                                class="fab fa-instagram"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white transition"><i
+                                class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+
+                <div>
+                    <h3 class="text-lg font-bold mb-4">Quick Links</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Home</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Destinations</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Packages</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">About Us</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="text-lg font-bold mb-4">Support</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">FAQs</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Help Center</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Booking Conditions</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Privacy Policy</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Terms of Service</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="text-lg font-bold mb-4">Contact Us</h3>
+                    <ul class="space-y-2 text-gray-400">
+                        <li class="flex items-start">
+                            <i class="fas fa-map-marker-alt mt-1 mr-2 text-indigo-500"></i>
+                            <span>123 Travel Street, Suite 456, San Francisco, CA 94107</span>
+                        </li>
+                        <li class="flex items-center"><i class="fas fa-phone-alt mr-2 text-indigo-500"></i> <span>+1
+                                (800) 555-0123</span></li>
+                        <li class="flex items-center"><i class="fas fa-envelope mr-2 text-indigo-500"></i>
+                            <span>hello@voyagevista.com</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-gray-800 mt-12 pt-8 text-center text-gray-400">
+                <p>&copy; 2023 Voyage Vista. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+
+</body>
+
+</html>
